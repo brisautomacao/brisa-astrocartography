@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Celeste: landing redesenhada (A e B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Outfit:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#170E22;--bg2:#0E0916;--gold:#C89F50;--amber:#F7B567;--cream:#E9D5BD;--silver:#C8C9CB;--linha:rgba(200,159,80,.28);--cartao:rgba(26,16,44,.7)}
+*{box-sizing:border-box;margin:0}
+body{background:#0B0712;color:var(--cream);font-family:Outfit,sans-serif;padding:28px 16px 60px}
+.topo{max-width:1100px;margin:0 auto 22px;text-align:center}
+.topo h1{font-family:Fraunces,serif;font-style:italic;font-weight:340;font-size:26px;color:var(--cream)}
+.topo p{color:var(--silver);font-size:14px;margin-top:8px;line-height:1.5}
+.topo b{color:var(--amber)}
+.painel{display:flex;gap:26px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.fone{width:392px;flex:0 0 auto}
+.etiqueta{display:flex;align-items:baseline;gap:10px;margin:0 0 10px 4px}
+.etiqueta .letra{font-family:Fraunces,serif;font-style:italic;font-size:34px;color:var(--gold)}
+.etiqueta .desc{font-size:13px;color:var(--silver);line-height:1.4}
+.cel{width:390px;border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:var(--bg1)}
+@media(max-width:860px){.painel{flex-direction:column;align-items:center}.fone{width:100%;max-width:392px}.cel{width:100%}}
+
+/* ============ landing (molde celeste.html) ============ */
+.land{background:var(--bg1);position:relative}
+.veludo{position:fixed;inset:0;z-index:0;pointer-events:none}
+.veludo::before{content:"";position:absolute;inset:0;background:
+ radial-gradient(60% 40% at 70% 10%,rgba(205,160,255,.10),transparent 60%),
+ radial-gradient(50% 35% at 15% 30%,rgba(120,80,180,.12),transparent 65%),
+ radial-gradient(70% 50% at 50% 90%,rgba(90,50,140,.10),transparent 70%)}
+.cel .veludo{position:absolute}
+.pagina{position:relative;z-index:1}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-foto{position:absolute;inset:0;z-index:0}
+.hero-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero-foto::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(23,14,34,.15) 0,transparent 26%,rgba(23,14,34,.66) 56%,var(--bg1) 92%)}
+.hero-txt{position:relative;z-index:2;padding:0 20px 44px;max-width:640px;text-shadow:0 2px 18px rgba(23,14,34,.9)}
+.kicker{font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+h1.titulo{font-family:Fraunces,serif;font-style:italic;font-weight:340;font-size:clamp(30px,7vw,44px);line-height:1.15;margin-top:14px;color:var(--cream)}
+h1.titulo em{color:var(--gold)}
+.frase{font-family:Fraunces,serif;font-style:italic;font-size:18px;color:var(--amber);margin-top:14px;line-height:1.45}
+.btn{display:inline-block;border:1px solid var(--gold);color:var(--cream);text-transform:uppercase;letter-spacing:.14em;font-size:13px;padding:17px 26px;border-radius:3px;text-decoration:none;min-height:56px;line-height:1.4}
+.btn.cheio{background:linear-gradient(135deg,var(--amber),var(--gold));color:#2A1810;border:none;font-weight:600}
+.prova{margin-top:16px;font-size:14px;color:var(--silver)}
+.prova b{color:var(--amber)}
+.secao{padding:56px 20px}
+.wrap{max-width:640px;margin:0 auto}
+h2.secao-titulo{font-family:Fraunces,serif;font-style:italic;font-weight:340;font-size:28px;color:var(--cream)}
+h2.secao-titulo em{color:var(--gold)}
+.grupo{margin-top:34px}
+.grupo-k{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+.cartao{background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:20px}
+.cartao h3{font-family:Fraunces,serif;font-weight:400;font-size:20px;color:var(--cream);line-height:1.3}
+.suave{color:var(--silver);font-size:15.5px;line-height:1.6;margin-top:8px}
+strong{font-weight:inherit;color:#FFF3DC;background:rgba(247,181,103,.26);padding:.05em .16em;border-radius:.32em;-webkit-box-decoration-break:clone}
+.preco{font-family:Fraunces,serif;font-size:20px;color:var(--gold)}
+.selo{border:1px solid var(--gold);border-radius:999px;padding:6px 14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+
+/* destaque grande */
+.destaque{display:block;text-decoration:none;color:inherit;position:relative;overflow:hidden;margin-top:12px}
+.destaque img.arte{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.destaque .miolo{padding:18px 20px 20px;text-align:center}
+.destaque .rodape-card{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+.sem-arte .miolo{padding:26px 22px;border:1px solid rgba(247,181,103,.45)}
+
+/* lista-menu (linha fina) */
+.menu{margin-top:12px;display:grid;gap:8px}
+.item{display:flex;align-items:center;gap:12px;background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:14px 16px;text-decoration:none;color:inherit}
+.item .nome{flex:1;font-size:15px;line-height:1.35;color:var(--cream)}
+.item .nome small{display:block;color:var(--silver);font-size:12.5px;margin-top:3px;line-height:1.4}
+.item .val{font-family:Fraunces,serif;font-size:16px;color:var(--gold);white-space:nowrap}
+.item .seta{color:var(--amber);font-size:15px}
+.linha-fina{margin-top:18px;text-align:center;font-size:13.5px;color:var(--silver)}
+.linha-fina b{color:var(--gold);font-family:Fraunces,serif;font-weight:400}
+.divisor{margin:8px 20px 0;border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.divisor img{width:100%;display:block;aspect-ratio:21/9;object-fit:cover}
+.fim{text-align:center;padding:46px 20px 30px;color:var(--silver);font-size:14px;line-height:1.7}
+.fim a{color:var(--gold)}
+.notinha{max-width:1100px;margin:34px auto 0;text-align:center;font-size:13px;color:#8f85a8;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="topo">
+  <h1>Celeste: a landing desamontoada</h1>
+  <p><b>A</b> só reorganiza: menos texto no topo, as 11 leituras viram 2 destaques + menu de linhas curtas.<br>
+     <b>B</b> a mesma coisa, com imagens pintadas no estilo do cenário da vó (vela, latão, céu roxo e dourado).</p>
+</div>
+
+<div class="painel">
+<!-- ==================== VARIANTE A ==================== -->
+<div class="fone">
+  <div class="etiqueta"><span class="letra">A</span><span class="desc">sem imagens novas, só arrumação</span></div>
+  <div class="cel"><div class="land"><div class="veludo"></div><div class="pagina">
+
+  <section class="hero">
+    <div class="hero-foto"><img src="img/vo-caderno.jpg" alt=""></div>
+    <div class="hero-txt">
+      <div class="kicker">Mapa astral com Dona Celeste</div>
+      <h1 class="titulo">Meu bem, o seu céu <em>tem muito pra contar.</em></h1>
+      <p class="frase">O céu do dia em que você nasceu diz muito sobre você.</p>
+      <p style="margin-top:26px"><a class="btn cheio" href="#">Fazer meu mapa grátis</a></p>
+      <p class="prova">✦ <b>629</b> mapas já lidos pela vó</p>
+    </div>
+  </section>
+
+  <section class="secao" id="como-funciona">
+    <div class="wrap">
+      <h2 class="secao-titulo">Como funciona</h2>
+      <div class="grupo" style="margin-top:18px">
+        <div class="cartao" style="margin-top:10px"><h3>O seu mapa grátis</h3><p class="suave">Você me conta o dia, a hora e a cidade. Na hora aparecem o seu Sol, a sua Lua e o seu Ascendente.</p></div>
+        <div class="cartao" style="margin-top:10px"><h3>Escolha a leitura</h3><p class="suave">Se quiser ir mais fundo, escolha uma abaixo. Cada uma explica direitinho o que você recebe.</p></div>
+        <div class="cartao" style="margin-top:10px"><h3>A vó te entrega</h3><p class="suave">Depois do pagamento, a leitura <strong>chega no seu direct ou no seu WhatsApp</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="leituras" style="padding-top:8px">
+    <div class="wrap">
+      <h2 class="secao-titulo">As leituras da <em>vó</em></h2>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra começar</div>
+        <a class="cartao destaque sem-arte" href="#">
+          <div class="miolo">
+            <h3>A sua Leitura de 2027</h3>
+            <p class="suave">O ano do eclipse, lido no seu mapa: o seu 2027 <strong>mês a mês</strong>, quando plantar, quando colher e onde mora a sua virada.</p>
+            <div class="rodape-card"><span class="preco">R$ 27,00</span><span class="selo">Começar</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Curtinho, pra provar</div>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">Leitura de uma área da sua vida<small>amor, dinheiro, trabalho ou família: a vó olha só pra ele</small></span><span class="val">R$ 4,99</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">O que o céu reserva pra mim?<small>por área, com as datas do que vem</small></span><span class="val">R$ 2,99</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">O que o céu reserva pra mim?<small>completo: as 5 áreas + 3 perguntas suas</small></span><span class="val">R$ 5,99</span><span class="seta">›</span></a>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra dois</div>
+        <a class="cartao destaque sem-arte" href="#">
+          <div class="miolo">
+            <h3>O mapa de vocês dois</h3>
+            <p class="suave">Vocês combinam? Como os dois céus conversam: onde se encaixam e onde precisam de cuidado.</p>
+            <div class="rodape-card"><span class="preco">R$ 19,90</span><span class="selo">Começar</span></div>
+          </div>
+        </a>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">O mapa da sua Amizade</span><span class="val">R$ 19,90</span><span class="seta">›</span></a>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra ir fundo</div>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">O céu inteiro, na voz da vó<small>o seu mapa todinho: quem você é, como você ama e o que vem pela frente</small></span><span class="val">R$ 14,90</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">O seu ano: revolução solar<small>no mês do seu aniversário, o céu desenha o ano que começa</small></span><span class="val">R$ 9,90</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">Quando melhora?<small>o calendário dos seus trânsitos, fase por fase</small></span><span class="val">R$ 4,99</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">Descobrir o ascendente<small>sem a hora exata, o céu fica pela metade</small></span><span class="val">R$ 9,90</span><span class="seta">›</span></a>
+        </div>
+        <p class="linha-fina">Contribuição pra vó, do tamanho que você puder · <b>R$ 2,00</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:8px">
+    <div class="wrap cartao" style="text-align:center">
+      <h2 class="secao-titulo" style="font-size:24px">Ficou alguma dúvida?</h2>
+      <p class="suave" style="margin-bottom:20px">Eu respondo as perguntas que mais me fazem.</p>
+      <a class="btn" href="#">Ver as perguntas</a>
+    </div>
+  </section>
+
+  <div class="fim">Mapa Astral com Dona Celeste<br><a href="#">@donacelesteastrologa</a> no Instagram · no Threads</div>
+  </div></div></div>
+</div>
+
+<!-- ==================== VARIANTE B ==================== -->
+<div class="fone">
+  <div class="etiqueta"><span class="letra">B</span><span class="desc">a mesma arrumação + imagens pintadas no estilo do cenário da vó</span></div>
+  <div class="cel"><div class="land"><div class="veludo"></div><div class="pagina">
+
+  <section class="hero">
+    <div class="hero-foto"><img src="img/vo-caderno.jpg" alt=""></div>
+    <div class="hero-txt">
+      <div class="kicker">Mapa astral com Dona Celeste</div>
+      <h1 class="titulo">Meu bem, o seu céu <em>tem muito pra contar.</em></h1>
+      <p class="frase">O céu do dia em que você nasceu diz muito sobre você.</p>
+      <p style="margin-top:26px"><a class="btn cheio" href="#">Fazer meu mapa grátis</a></p>
+      <p class="prova">✦ <b>629</b> mapas já lidos pela vó</p>
+    </div>
+  </section>
+
+  <div class="divisor"><img src="img/divisor_ceu.png" alt=""></div>
+
+  <section class="secao" id="como-funciona">
+    <div class="wrap">
+      <h2 class="secao-titulo">Como funciona</h2>
+      <div class="grupo" style="margin-top:18px">
+        <div class="cartao" style="margin-top:10px"><h3>O seu mapa grátis</h3><p class="suave">Você me conta o dia, a hora e a cidade. Na hora aparecem o seu Sol, a sua Lua e o seu Ascendente.</p></div>
+        <div class="cartao" style="margin-top:10px"><h3>Escolha a leitura</h3><p class="suave">Se quiser ir mais fundo, escolha uma abaixo. Cada uma explica direitinho o que você recebe.</p></div>
+        <div class="cartao" style="margin-top:10px"><h3>A vó te entrega</h3><p class="suave">Depois do pagamento, a leitura <strong>chega no seu direct ou no seu WhatsApp</strong>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" id="leituras" style="padding-top:8px">
+    <div class="wrap">
+      <h2 class="secao-titulo">As leituras da <em>vó</em></h2>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra começar</div>
+        <a class="cartao destaque" href="#">
+          <img class="arte" src="img/card_2027.png" alt="">
+          <div class="miolo">
+            <h3>A sua Leitura de 2027</h3>
+            <p class="suave">O ano do eclipse, lido no seu mapa: o seu 2027 <strong>mês a mês</strong>, quando plantar, quando colher e onde mora a sua virada.</p>
+            <div class="rodape-card"><span class="preco">R$ 27,00</span><span class="selo">Começar</span></div>
+          </div>
+        </a>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Curtinho, pra provar</div>
+        <a class="cartao destaque" href="#" style="margin-top:12px">
+          <img class="arte" src="img/card_guia.png" alt="">
+          <div class="miolo">
+            <h3>O que o céu reserva pra mim?</h3>
+            <p class="suave">Escolha <strong>uma área</strong> e a vó lê só o que os trânsitos trazem pra você: o que vem, quando vem e como aproveitar.</p>
+            <div class="rodape-card"><span class="preco">R$ 2,99</span><span class="selo">Começar</span></div>
+          </div>
+        </a>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">Leitura de uma área da sua vida<small>amor, dinheiro, trabalho ou família: a vó olha só pra ele</small></span><span class="val">R$ 4,99</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">O que o céu reserva pra mim?<small>completo: as 5 áreas + 3 perguntas suas</small></span><span class="val">R$ 5,99</span><span class="seta">›</span></a>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra dois</div>
+        <a class="cartao destaque" href="#">
+          <img class="arte" src="img/card_dois_ceus.png" alt="">
+          <div class="miolo">
+            <h3>O mapa de vocês dois</h3>
+            <p class="suave">Vocês combinam? Como os dois céus conversam: onde se encaixam e onde precisam de cuidado.</p>
+            <div class="rodape-card"><span class="preco">R$ 19,90</span><span class="selo">Começar</span></div>
+          </div>
+        </a>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">O mapa da sua Amizade</span><span class="val">R$ 19,90</span><span class="seta">›</span></a>
+        </div>
+      </div>
+
+      <div class="grupo">
+        <div class="grupo-k">Pra ir fundo</div>
+        <div class="menu">
+          <a class="item" href="#"><span class="nome">O céu inteiro, na voz da vó<small>o seu mapa todinho: quem você é, como você ama e o que vem pela frente</small></span><span class="val">R$ 14,90</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">O seu ano: revolução solar<small>no mês do seu aniversário, o céu desenha o ano que começa</small></span><span class="val">R$ 9,90</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">Quando melhora?<small>o calendário dos seus trânsitos, fase por fase</small></span><span class="val">R$ 4,99</span><span class="seta">›</span></a>
+          <a class="item" href="#"><span class="nome">Descobrir o ascendente<small>sem a hora exata, o céu fica pela metade</small></span><span class="val">R$ 9,90</span><span class="seta">›</span></a>
+        </div>
+        <p class="linha-fina">Contribuição pra vó, do tamanho que você puder · <b>R$ 2,00</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="padding-top:8px">
+    <div class="wrap cartao" style="text-align:center">
+      <h2 class="secao-titulo" style="font-size:24px">Ficou alguma dúvida?</h2>
+      <p class="suave" style="margin-bottom:20px">Eu respondo as perguntas que mais me fazem.</p>
+      <a class="btn" href="#">Ver as perguntas</a>
+    </div>
+  </section>
+
+  <div class="fim">Mapa Astral com Dona Celeste<br><a href="#">@donacelesteastrologa</a> no Instagram · no Threads</div>
+  </div></div></div>
+</div>
+</div>
+
+<p class="notinha">Escolhe a A ou a B (pode misturar: "B, mas sem o divisor"). Do seu ok eu implemento no template real e ponho no ar. Depois: calendário do ano e o endpoint do personalizado.</p>
+</body>
+</html>
